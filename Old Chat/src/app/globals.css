@@ -1,0 +1,751 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Clean Black & White Theme Variables */
+:root {
+  --font-space-grotesk: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  
+  /* Meta-like Light System */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-25: #fcfcfd;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  
+  /* Default theme (White/Grey minimal) */
+  --background: var(--color-gray-50);
+  --foreground: var(--color-gray-900);
+  --surface: var(--color-white);
+  --surface-hover: var(--color-gray-100);
+  --border: var(--color-gray-200);
+  --border-light: var(--color-gray-100);
+  --text-primary: var(--color-gray-900);
+  --text-secondary: var(--color-gray-600);
+  --text-muted: var(--color-gray-500);
+  --accent: var(--color-gray-200);
+  --on-accent: var(--color-gray-900);
+}
+
+/* THEME VARIANTS */
+.theme-saffron {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --surface-hover: #fff7ed;
+  --border: #111111;
+  --text-primary: #1a1a1a;
+  --accent: #f59e0b; /* saffron */
+  --on-accent: #ffffff;
+}
+
+.theme-dark {
+  --background: #0b0b0b;
+  --foreground: #ffffff;
+  --surface: #111111;
+  --surface-hover: #1a1a1a;
+  --border: #2a2a2a;
+  --text-primary: #f5f5f5;
+  --accent: #f59e0b; /* saffron accent over dark */
+  --on-accent: #0b0b0b;
+}
+
+.theme-ocean {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-hover: #eff6ff; /* blue-50 */
+  --border: #0b0b0b;
+  --text-primary: #0f172a;
+  --accent: #2563eb; /* blue-600 */
+  --on-accent: #ffffff;
+}
+
+.theme-forest {
+  --background: #ffffff;
+  --foreground: #052e16;
+  --surface: #ffffff;
+  --surface-hover: #ecfdf5; /* emerald-50 */
+  --border: #0b0b0b;
+  --text-primary: #052e16;
+  --accent: #16a34a; /* emerald-600 */
+  --on-accent: #ffffff;
+}
+
+/* Accent helpers (use CSS vars so themes can swap colors) */
+.accented {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.accented:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.accented:focus, .accented:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.btn-accent {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+.btn-accent:hover {
+  filter: brightness(0.95);
+}
+.btn-accent-outline {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+.btn-accent-outline:hover {
+  background-color: var(--surface-hover) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Base styles with Space Grotesk font */
+* {
+  font-family: var(--font-space-grotesk);
+}
+
+body {
+  font-family: var(--font-space-grotesk);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Space Grotesk font optimizations */
+.font-space-grotesk {
+  font-family: var(--font-space-grotesk);
+}
+
+/* Custom prose styles for markdown content */
+.prose {
+  color: #374151; /* gray-700 */
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: #111827; /* gray-900 */
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin-bottom: 1em;
+  line-height: 1.7;
+}
+
+.prose ul, .prose ol {
+  margin: 1em 0;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin: 0.25em 0;
+}
+
+.prose blockquote {
+  border-left: 4px solid #e5e7eb;
+  padding-left: 1em;
+  margin: 1em 0;
+  font-style: italic;
+  color: #4b5563; /* gray-600 */
+  background: #f9fafb; /* gray-50 */
+  border-radius: 0 8px 8px 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.prose th, .prose td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5em;
+  text-align: left;
+}
+
+.prose th {
+  background-color: #f3f4f6; /* gray-100 */
+  font-weight: 600;
+  color: #111827;
+}
+
+.prose td {
+  background-color: #ffffff;
+}
+
+.prose code {
+  background-color: #f3f4f6;
+  color: #111827;
+  padding: 0.125em 0.25em;
+  border-radius: 0.25em;
+  font-size: 0.875em;
+}
+
+.prose pre {
+  background-color: #f9fafb;
+  padding: 1em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+  margin: 1em 0;
+  border: 1px solid #e5e7eb;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: #111827;
+}
+
+.prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  color: #000000;
+  opacity: 0.8;
+}
+
+.prose strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+/* Modern animations inspired by Google/Meta */
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.slide-in-from-bottom-4 {
+  animation: slideInFromBottom 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-space-grotesk);
+  background: var(--background);
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#__next {
+  height: 100%;
+}
+
+/* Modern scrollbar design */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 24, 39, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 24, 39, 0.25);
+}
+
+/* Smooth scrolling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17,24,39,0.2) transparent;
+}
+
+/* Message animations */
+.message-enter {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: messageEnter 0.3s ease-out forwards;
+}
+
+@keyframes messageEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TNSA Logo - exactly like your image */
+.tnsa-logo {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.5em;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* Thinking animation */
+.thinking-pulse {
+  animation: thinkingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes thinkingPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Bounce animation for arrow */
+.bounce-arrow {
+  animation: bounceArrow 1s infinite;
+}
+
+@keyframes bounceArrow {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  60% { transform: translateY(-2px); }
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Indian-inspired cut-corner (top-right) */
+.cut-tr-md {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+/* Focus states */
+.focus-visible:focus {
+  outline: 2px solid #6B7280;
+  outline-offset: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(17, 24, 39, 0.08);
+  color: var(--text-primary);
+}
+
+/* Input field styling - exactly like your image */
+.chat-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.chat-input:focus {
+  background: var(--color-white);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.chat-input::placeholder {
+  color: #a3a3a3;
+}
+
+/* Button styling */
+.send-button {
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.send-button:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.send-button:active {
+  transform: scale(0.95);
+}
+
+.send-button:disabled {
+  background: #444;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Sidebar styling - exactly like your image */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-item {
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-item:hover {
+  color: #111827;
+  background: var(--surface-hover);
+}
+
+.sidebar-item.active {
+  color: #111827;
+  background: #f2f2f2;
+}
+
+/* Message bubbles - clean and sleek */
+.message-user {
+  background: #f2f2f2;
+  color: #111827;
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+}
+
+.message-assistant {
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* Modal styling - No Overlays */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Form styling */
+.form-input {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #111827;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-input::placeholder {
+  color: #666;
+}
+
+/* Button variants */
+.btn-primary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Error states */
+.error {
+  color: #FF3B30;
+  border-color: #FF3B30;
+}
+
+/* Success states */
+.success {
+  color: #34C759;
+  border-color: #34C759;
+}
+
+/* Clean Flat Effects */
+.flat-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.flat-surface-strong {
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+/* Clean Flat Backgrounds */
+.flat-bg-primary {
+  background: var(--accent);
+}
+
+.flat-bg-secondary {
+  background: #f59e0b;
+}
+
+.flat-bg-dark {
+  background: #1a1a1a;
+}
+
+/* Modern Button Styles */
+.btn-modern {
+  @apply px-6 py-3 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl;
+}
+
+.btn-modern:hover {
+  transform: scale(1.05);
+}
+
+.btn-modern:active {
+  transform: scale(0.95);
+}
+
+.btn-primary-modern {
+  @apply btn-modern bg-white text-gray-900 border border-gray-200 hover:bg-gray-100;
+}
+
+.btn-secondary-modern {
+  @apply btn-modern bg-white border border-gray-200 text-gray-900 hover:bg-gray-100;
+}
+
+/* Clean Input Styles */
+.input-modern {
+  @apply bg-white border border-gray-200 rounded-2xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-300 transition-all duration-300;
+}
+
+/* Clean Card Styles */
+.card-modern {
+  @apply bg-white border border-gray-200 rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300;
+}
+
+/* Clean Text Styles */
+.text-accent {
+  color: #111827;
+}
+
+/* Modern Hover Effects */
+.hover-lift {
+  @apply transition-all duration-300 hover:shadow-xl;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.hover-glow {
+  @apply transition-all duration-300 hover:shadow-2xl hover:shadow-gray-500/25;
+}
+
+/* Modern Focus States */
+.focus-modern:focus {
+  @apply outline-none ring-2 ring-white/20 ring-offset-2 ring-offset-black;
+}
+
+/* Modern Loading States */
+.loading-modern {
+  @apply opacity-70 pointer-events-none;
+}
+
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-transparent;
+}
+
+/* Modern Transitions */
+.transition-modern {
+  @apply transition-all duration-300 ease-out;
+}
+
+/* Modern Typography */
+.text-modern-title {
+  @apply text-2xl font-bold tracking-tight text-black;
+}
+
+.text-modern-subtitle {
+  @apply text-lg font-medium text-gray-700;
+}
+
+.text-modern-body {
+  @apply text-base font-normal text-gray-600 leading-relaxed;
+}
+
+.text-modern-caption {
+  @apply text-sm font-medium text-gray-500;
+}
+
+/* Modern Spacing */
+.space-modern-sm {
+  @apply space-y-4;
+}
+
+.space-modern-md {
+  @apply space-y-6;
+}
+
+.space-modern-lg {
+  @apply space-y-8;
+}
+
+/* Modern Shadows */
+.shadow-modern-sm {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-modern-md {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-modern-lg {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-modern-xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Modern Borders */
+.border-modern {
+  @apply border border-black/10;
+}
+
+.border-modern-strong {
+  @apply border border-black/20;
+}
+
+/* Modern Responsive Design */
+@media (max-width: 768px) {
+  .mobile-optimized {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  .mobile-hidden {
+    @apply hidden;
+  }
+  
+  .mobile-full {
+    @apply w-full;
+  }
+}
+
+/* Modern Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+  .auto-dark {
+    @apply bg-white text-black;
+  }
+}
+
+/* Modern Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe {
+    @apply transition-none animate-none;
+  }
+}
+
+/* Modern High Contrast */
+@media (prefers-contrast: high) {
+  .high-contrast {
+    @apply border-black text-black bg-white;
+  }
+}
+
+/* Softer default outline */
+* {
+  outline-color: #9ca3af !important; /* gray-400 */
+}
+
+a {
+  color: var(--text-primary) !important;
+}
+
+a:visited {
+  color: var(--text-primary) !important;
+}
+
+button:focus {
+  outline-color: #9ca3af !important;
+}
+
+input:focus {
+  outline-color: #9ca3af !important;
+}
+
+textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

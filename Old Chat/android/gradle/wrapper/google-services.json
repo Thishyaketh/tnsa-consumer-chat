@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "354168800277",
+    "project_id": "tnsaai-genschat",
+    "storage_bucket": "tnsaai-genschat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:354168800277:android:913bf1702cf75d9ab27a1c",
+        "android_client_info": {
+          "package_name": "chat.tnsaai.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "354168800277-1838s51ga78u85bvni6aruhjjm9gm6oc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDY9kn6OUrWhMiJ_nowGR0h5lGJfYvXEfU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "354168800277-1838s51ga78u85bvni6aruhjjm9gm6oc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

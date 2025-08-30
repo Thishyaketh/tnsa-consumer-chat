@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GensChat</string>
+    <string name="title_activity_main">GensChat</string>
+    <string name="package_name">chat.tnsaai.com</string>
+    <string name="custom_url_scheme">chat.tnsaai.com</string>
+</resources>
